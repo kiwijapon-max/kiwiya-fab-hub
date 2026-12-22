@@ -1,0 +1,126 @@
+<!-- wp:html -->
+<div id="kwh">
+<style>
+#kwh{font:15px/1.75 system-ui,sans-serif;color:#092f4e;background:#f1f8f8;padding:clamp(10px,2vw,24px);max-width:1200px;margin:auto;container-type:inline-size;text-align:left}
+#kwh *{box-sizing:border-box}
+#kwh :is(h2,h3,p,summary,details,article,section,nav){border:0;margin:0;padding:0;background:none;color:inherit;letter-spacing:normal;box-shadow:none}
+#kwh :is(h2,h3)::before,#kwh :is(h2,h3)::after{display:none}
+#kwh a{color:inherit;text-decoration:none}
+#kwh .sky{position:relative;overflow:hidden;border-radius:18px;background:#062449;color:white}
+#kwh svg{display:block;width:100%;height:auto}
+#kwh .brand{position:absolute;left:5%;top:50%;transform:translateY(-50%);line-height:1.2}
+#kwh .brand b{font-size:6.1cqw;letter-spacing:-.04em;display:block;color:white}
+#kwh .brand span{color:#92f5cd;font-size:2cqw;letter-spacing:.22em;font-weight:800}
+#kwh .brand p{font-size:1.65cqw;margin-top:1cqw}
+#kwh .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 28px}
+#kwh nav a,#kwh .panel,#kwh article{background:white;border-radius:14px;padding:18px;border:1px solid #d7e7ec}
+#kwh nav a{font-weight:bold;font-size:clamp(15px,2cqw,20px)}
+#kwh nav a:first-child{background:#006b69;color:white}
+#kwh nav a:first-child small{color:#92f5cd}
+#kwh small{display:block;color:#00726d;font:bold 11px/1.8 system-ui;letter-spacing:.14em}
+#kwh nav a:hover,#kwh summary:hover{box-shadow:inset 0 -3px #00ac92}
+#kwh section{margin-top:26px;scroll-margin-top:110px}
+#kwh h2{font-size:clamp(21px,3cqw,29px);line-height:1.5;font-weight:800;margin-bottom:12px}
+#kwh h3{font:bold 18px/1.55 system-ui}
+#kwh .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#kwh :is(select,button,input){font:inherit;color:#103955;background:white;border:1px solid #aec9d0;border-radius:8px;padding:9px;flex:1 1 115px;width:auto;height:auto;min-width:0}
+#kwh button{background:#092f4e;color:white;cursor:pointer}
+#kwh .note{font-size:13px;color:#476275}
+#kwh details{background:white;border-radius:10px;margin:8px 0;border:1px solid #d7e7ec;overflow:hidden}
+#kwh summary{cursor:pointer;display:block;font-weight:bold;padding:16px}
+#kwh summary::after{content:"＋";float:right;color:#00726d}
+#kwh details[open] summary::after{content:"−"}
+#kwh details p{padding:0 16px 18px;white-space:pre-line}
+#kwh time{color:#006961;display:inline-block;min-width:160px}
+#kwh .pill{font-size:12px;padding:4px 8px;border-radius:6px;background:#d9f8ed;color:#045854;margin-right:10px}
+#kwh #kw-list{max-height:380px;overflow:auto}
+#kwh .guide{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#kwh .guide section{min-width:0}
+#kwh article{border-top:4px solid #008b86}
+#kwh article p{margin:10px 0}
+#kwh article a{color:#006961;font-weight:bold;text-decoration:underline}
+#kwh .ad{padding:28px;text-align:center;color:#637680;border:1px dashed #aac6c8;font-size:12px;margin:48px 0 12px}
+@container(max-width:650px){
+#kwh .grid,#kwh .guide{grid-template-columns:1fr;gap:7px}
+#kwh .sky svg{width:137%;max-width:none;margin-left:-37%}
+#kwh .brand b{font-size:7.6cqw}
+#kwh .brand span,#kwh .brand p{font-size:2.5cqw}
+#kwh nav a{padding:10px 14px}
+#kwh nav small{display:inline-block;width:38%}
+#kwh time{display:block;margin-bottom:5px}
+#kwh .panel{padding:12px}
+}
+</style>
+<div class="sky">
+<!-- KIWI_BANNER -->
+<div class="brand"><span>キウイ屋　/　KIWIYA</span><b>FaB Hub</b><p>Flesh and Blood を、もっと身近に。</p></div>
+</div>
+<nav class="grid" aria-label="FaB Hub">
+<a href="#kw-events"><small>01　EVENTS</small>大会を探す　↓</a>
+<a href="#kw-guide"><small>02　START</small>FaBを始める　↓</a>
+<a href="#kw-deck"><small>03　DECKS</small>大会デッキ　↓</a>
+</nav>
+<section class="panel" id="kw-events">
+<small>EVENT LOCATOR</small><h2>次はいつ、どこで遊ぶ？</h2>
+<p class="note">試作版｜今日から2週間の架空の予定です。実際の開催情報ではありません。</p>
+<div class="filters">
+<select id="kw-area" aria-label="地域"><option value="">全エリア</option><option>東京都</option><option>大阪府</option><option>愛知県</option><option>福岡県</option></select>
+<select id="kw-day" aria-label="曜日"><option value="">すべての曜日</option><option value="週末">土日</option><option value="月">月曜</option><option value="火">火曜</option><option value="水">水曜</option><option value="木">木曜</option><option value="金">金曜</option><option value="土">土曜</option><option value="日">日曜</option></select>
+<input id="kw-date" aria-label="日付" type="date">
+<select id="kw-type" aria-label="形式"><option value="">すべての形式</option><option>CC</option><option>Silver Age</option><option>体験会</option></select>
+<button type="button" id="kw-reset">条件クリア</button>
+</div>
+<p id="kw-count" aria-live="polite" class="note"></p>
+<div id="kw-list">プレビューで大会一覧を読み込みます。</div>
+</section>
+<div class="guide">
+<section id="kw-guide"><small>BEGINNER’S GUIDE</small><h2>初めてのFaB</h2>
+<details open><summary>01　まずは体験会を探す</summary><p>デッキを買う前に、近くのお店で一度遊んでみましょう。大会検索の「すべての形式」から「体験会」を選べます。</p></details>
+<details><summary>02　最初のデッキを選ぶ</summary><p>体験会で楽しかった瞬間を思い出してみてください。一撃で大きなダメージを狙うのが好き？　何度も攻撃をつなぐのが好き？　お店で好みを伝え、近くの大会で使える形式を確認してから選びましょう。</p></details>
+<details><summary>03　初参加の持ち物を確認する</summary><p>予約の控え、参加費、筆記具、ライフを記録するメモを準備。貸し出しをお願いした人は、受け取り場所も確認しておくと安心です。</p></details>
+</section>
+<section id="kw-deck"><small>TOURNAMENT DECKS</small><h2>大型大会デッキ</h2>
+<p class="note">架空のキウイ杯｜順位・採用例は見本です。</p>
+<details><summary><span class="pill">優勝</span>Bravo, Showstopper</summary><p>採用例（抜粋）
+3 × Crippling Crush
+3 × Spinal Crush</p></details>
+<details><summary><span class="pill">準優勝</span>Dorinthea Ironsong</summary><p>採用例（抜粋）
+3 × Steelblade Supremacy
+3 × Ironsong Response</p></details>
+</section>
+</div>
+<section><small>KIWIYA JOURNAL</small><h2>最新記事</h2>
+<div class="grid">
+<article><small>入門　/　試し読み</small><h3>体験会を予約する前に</h3><p>「初参加です。ルール説明とデッキの貸し出しはありますか？」この一言で、当日必要な準備が分かります。</p><a href="#kw-guide">入門ガイドへ ↑</a></article>
+<article><small>大会　/　試し読み</small><h3>平日の夜に遊べる店を探す</h3><p>曜日を選んでから地域を絞ると、同じ曜日の予定をまとめて比べられます。受付の締切も忘れずに。</p><a href="#kw-events">大会を探す ↑</a></article>
+<article><small>お知らせ　/　2024.04.18</small><h3>通販サイトリニューアルのお知らせ</h3><p>キウイ屋からのお知らせを過去の記事で読む。</p><a href="https://cardshop-kiwiya.com/blog/35583/">記事を読む →</a></article>
+</div></section>
+<div class="ad">広告　｜　配置見本・配信なし</div>
+<script>
+(()=>{
+ const root=document.getElementById('kwh')
+ const get=k=>root.querySelector('#kw-'+k)
+ const controls=['area','day','date','type'].map(get)
+ const stores=['東京都・秋葉原','大阪府・難波','愛知県・名駅','福岡県・天神']
+ const start=Date.now()+9*3600000
+ const rows=Array.from({length:14},(_,i)=>{
+  const d=new Date(start+i*86400000)
+  const day='日月火水木金土'[d.getUTCDay()]
+  const place=stores[(d.getUTCDay()+1+Math.floor(i/7))%4]
+  const type=['CC','体験会','Silver Age'][i%3]
+  return {place,day,type,date:d.toISOString().slice(0,10),time:'日土'.includes(day)?'14:00':'19:00'}
+ })
+ function render(){
+  const [area,day,date,type]=controls.map(c=>c.value)
+  const found=rows.filter(r=>r.place.startsWith(area)&&(!day||(day==='週末'?'土日'.includes(r.day):day===r.day))&&(!date||r.date===date)&&(!type||r.type===type))
+  get('count').textContent=found.length+'件　／　日本時間　・　見本'
+  get('list').innerHTML=found.map(r=>'<details><summary><time>'+r.date.slice(5).replace('-','/')+'（'+r.day+'） '+r.time+'</time><span class="pill">'+r.type+'</span>'+r.place+'</summary><p>'+r.place+'サンプル店　｜　'+(r.type==='体験会'?'初心者体験会・貸出あり':'対戦交流会・定員16名')+'（架空）</p></details>').join('')||'該当する予定がありません。条件をクリアしてみてください。'
+  get('list').scrollTop=0
+ }
+ controls.forEach(c=>c.addEventListener('change',render))
+ get('reset').addEventListener('click',()=>{controls.forEach(c=>c.value='');render()})
+ render()
+})()
+</script>
+</div>
+<!-- /wp:html -->
