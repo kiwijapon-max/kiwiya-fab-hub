@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>キウイ屋 | FaB Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6ef;color:#163c33;font:15px/1.7 system-ui,sans-serif}
+main,header,footer{width:min(1090px,94%);margin:auto}
+header,nav,.line,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:20px 0;justify-content:space-between}
+strong{font-size:21px;letter-spacing:-1px}
+button,a,input,select,textarea{font:inherit;color:inherit;border:1px solid #d7ded5;background:white;border-radius:10px;padding:10px 14px;min-width:0}
+button,a{cursor:pointer;font-weight:650;text-decoration:none}
+nav button{background:none;border:none;font-size:14px}
+button:hover,a:hover{box-shadow:0 0 0 2px #85b459}
+.on,.primary{background:#153f33;color:white}
+.hero{background:#113f34;color:white;position:relative;overflow:hidden;border-radius:22px;padding:32px 4% 40px;isolation:isolate}
+.hero svg{position:absolute;right:0;top:0;height:100%;width:43%;z-index:-1}
+small,.accent{font-size:12px;letter-spacing:1px;font-weight:bold}
+.accent{color:#c6f679;letter-spacing:2px}
+h1{font-size:clamp(24px,4vw,40px);line-height:1.35;margin:8px 0}
+h2{font-size:20px;margin:12px 0}
+p{margin:6px 0}
+.box,article,details{background:white;border:1px solid #dfe4da;border-radius:16px;padding:20px;margin:12px 0}
+#filters{position:relative;margin:-22px 2% 22px;box-shadow:0 6px 20px #15332609}
+.line>*{flex:1 1 125px}
+.line input[type=search]{flex:2 1 200px}
+.actions{margin-top:12px;gap:6px}
+.actions button{padding:8px 12px;font-size:14px}
+.date{min-width:95px;text-align:center;border-right:1px solid #ddd;padding-right:15px}
+.date b{font-size:23px;display:block}
+.event{display:flex;align-items:center;gap:20px}
+.event div:nth-child(2){flex:1;overflow-wrap:anywhere}
+.event h2{margin:2px 0;font-size:18px}
+.tag{background:#e9f4d8;padding:4px 10px;border-radius:6px;font-size:13px;font-weight:bold}
+.warn{color:#963b15;background:#fff0dd;padding:6px 10px;border-radius:8px}
+.muted,footer{color:#51685f;font-size:13px}
+footer{padding:18px 0 50px}
+summary{cursor:pointer;font-weight:bold;font-size:17px}
+details p{max-width:720px;line-height:2;margin:18px 0;white-space:pre-wrap}
+.ad{margin:48px 0 26px;text-align:center;border:1px dashed #9aafa3;padding:30px;color:#52675e;font-size:13px;background:#f4f5f0}
+textarea{width:100%;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){
+header{padding:12px 0}nav{gap:2px;width:100%;justify-content:space-between}nav button{padding:10px 6px;font-size:13px}
+.hero svg{opacity:.23;width:70%}.hero{padding:24px 16px 36px}
+.box,article,details{padding:14px}.event{gap:10px;flex-wrap:wrap}.date{min-width:66px;padding-right:8px}.date b{font-size:18px}
+.event h2{font-size:16px}.event button{width:100%}#filters{margin-inline:1%}
+.actions button{padding:8px 10px}.line>*{flex-basis:42%}
+}
+</style>
+<header><strong>🥝 キウイ屋 <span style="color:#648138">FaB Hub</span></strong>
+<nav><button class="on">大会を探す</button><button>はじめての方</button><button>大会デッキ</button><button>取込管理</button></nav></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 400 220" aria-hidden="true">
+<g fill="none" stroke="#51826a" stroke-width="1.5">
+<circle cx="235" cy="100" r="92"/><circle cx="235" cy="100" r="132"/><circle cx="235" cy="100" r="172"/>
+<path d="M0 150L135 40 300 160 400 25M80 220L370 0M275 220L110 0"/>
+</g>
+<g transform="rotate(12 235 105)"><path fill="#cffb81" d="M235 192C211 160 170 123 170 85a65 65 0 1 1 130 0c0 38-41 75-65 107"/><circle cx="235" cy="85" r="39" fill="#164738"/><path fill="#cffb81" d="M235 53L244 77 266 85 244 94 235 117 226 94 204 85 226 77Z"/></g>
+</svg>
+<span class="accent">FLESH AND BLOOD　 /　 JAPAN</span>
+<h1 id="title"></h1><p id="lead"></p>
+</div>
+<section>
+<div id="filters" class="box">
+<div class="line">
+<input id="word" aria-label="キーワード" type="search" placeholder="店舗・大会名で検索">
+<select id="area" aria-label="都道府県"></select>
+<select id="format" aria-label="フォーマット"></select>
+<input id="date" type="date" aria-label="開催日">
+</div>
+<div class="actions" id="days"></div>
+</div>
+<div class="line"><h2 id="count" aria-live="polite"></h2><div style="text-align:right"><label><input type="checkbox" id="all"> 中止・要確認も表示</label></div></div>
+<div id="results"></div>
+</section>
+<section hidden>
+<details open><summary>01　初めて遊ぶ日を決める</summary>
+<p>まずは「体験会」で検索してみましょう。気になるお店には「初めてで、デッキを持っていません。貸し出しとルール説明はありますか？」と聞くと、当日の準備がはっきりします。
+
+大会と体験会が同じ日にある場合は、受付時間と開始時間をそれぞれ確認。見学だけの場合も、お店に一声かけておくと安心です。</p>
+<button class="primary" id="try">体験会を探す →</button></details>
+<details><summary>02　デッキを買う前に</summary><p>大会の「フォーマット」は、使えるカードやデッキの組み方を決めるルールです。まずは近くのお店でよく開かれている形式をチェック。気になるヒーローがいたら、その形式で遊べるかを店員さんに確認してから買い物に進みましょう。</p></details>
+<details><summary>03　初参加の持ち物メモ</summary><p>予約の控え、参加費、筆記具、ライフを記録するメモを用意しましょう。貸し出しを頼んだ場合は受け取り方法も確認。受付では初参加と伝えておくと、席の探し方や試合後の結果報告についても質問しやすくなります。</p></details>
+<aside class="ad">広告　｜　掲載位置の見本・配信なし</aside>
+</section>
+<section hidden>
+<article>掲載イメージ用の架空の大会です。カード構成は表示例で、実際の入賞記録ではありません。</article>
+<div id="decks"></div>
+</section>
+<section hidden>
+<article><h2>大会データの同期</h2>
+<p>1つの配信元の全件CSVを指定してください。初回の取り込みで見本の大会と切り替わります。同じIDの行は上書きし、消えた行は「要確認」に残します。</p>
+<div class="actions"><button class="primary" id="watch">CSVを選んで自動同期</button><button id="once">1回だけ取り込む</button>
+<input hidden id="file" type="file" accept=".csv"><a download href="sample.csv">見本CSV ↓</a><button id="stop">同期停止</button></div>
+<p id="info" role="status"></p><p class="muted">自動同期は対応ブラウザでこの画面を開いている間、約1分ごとに確認します。保存先はこのブラウザのみです。</p></article>
+<article><h2>変更の確認</h2><div id="report"></div>
+<div class="actions"><button id="reset">取込データを消して見本に戻す</button></div></article>
+</section>
+</main>
+<footer>キウイ屋　/　ローカル試作版　・　日時は日本時間　・　本番への送信なし</footer>
+<script src="events.js"></script>
+<script src="app.js"></script>
+</html>
