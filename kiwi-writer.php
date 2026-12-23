@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: キウイ屋 FaB 記事作成
-Version: 0.1
+Version: 0.2
 */
 defined('ABSPATH') || exit;
 add_action('admin_menu', static function () {
@@ -9,6 +9,6 @@ add_action('admin_menu', static function () {
         echo '<div id="kiwi-writer"></div>';
     });
     add_action('load-' . $page, static function () {
-        wp_enqueue_script('kiwi-writer', plugins_url('writer.js', __FILE__), array('wp-api-fetch'), '0.1', true);
+        wp_enqueue_script('kiwi-writer', plugins_url('writer.js', __FILE__), array('wp-api-fetch'), '0.2', true);
     });
 });
