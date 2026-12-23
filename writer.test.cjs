@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict')
+const {blocks,post}=require('./writer.js')
+const data={title:'  大会  ',intro:'<b>&',sections:[['結果','優勝\n準優勝'],['感想','']]}
+const html=blocks(data)
+assert.match(html,/&lt;b&gt;&amp;/)
+assert.match(html,/優勝<br>準優勝/)
+assert.ok(!html.includes('感想'))
+assert.deepEqual(post(data),{title:'大会',content:html,status:'draft'})
+assert.throws(()=>post({...data,title:' '}))
+assert.throws(()=>post({...data,intro:'',sections:[]}))
+console.log('記事生成・下書き指定・必須入力 OK')
